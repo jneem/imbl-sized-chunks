@@ -125,7 +125,7 @@ pub mod ring_buffer;
 #[cfg(feature = "ringbuffer")]
 pub use crate::ring_buffer::RingBuffer;
 
-/// Like [`std::ptr::drop_in_place`], but deferred until the end of scope.
+/// Like [`core::ptr::drop_in_place`], but deferred until the end of scope.
 ///
 /// We often want to drop some elements of our chunk and then update the
 /// metadata (like [`Chunk::left`] or [`Chunk::right`]). It's inconvenient to do the
@@ -146,7 +146,7 @@ struct DropGuard<T: ?Sized>(*mut T);
 impl<T: ?Sized> Drop for DropGuard<T> {
     fn drop(&mut self) {
         unsafe {
-            std::ptr::drop_in_place(self.0);
+            core::ptr::drop_in_place(self.0);
         }
     }
 }
